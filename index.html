@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Malar! 🌸</title>
+    <style>
+        /* Light Pink Background and Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe4e1; /* Beautiful Light Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.5);
+            max-width: 500px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Start Button Styling */
+        .btn-start {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-start:hover {
+            background-color: #f50057;
+            transform: scale(1.05);
+        }
+
+        /* Hidden Content initially */
+        .hidden-content {
+            display: none;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            color: #ff4081;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Initial Screen with Start Button -->
+        <div id="start-screen">
+            <h1>Hi Malar! 🌸</h1>
+            <p>A beautiful surprise is waiting for you... Are you ready?</p>
+            <br>
+            <button class="btn-start" onclick="celebrateNow()">Click Here! ✨</button>
+        </div>
+
+        <!-- Surprise Content (Hidden at first) -->
+        <div id="surprise-screen" class="hidden-content">
+            <h1>Happy Birthday, Malar! 🎂💖</h1>
+            <p>May your day be filled with endless smiles, sweet moments, and absolute happiness! You deserve the absolute best today and always! <span class="heart">❤️</span></p>
+            <p style="font-style: italic; color: #ff4081; font-weight: bold; font-size: 1.4rem;">
+                "Dheema Dheema Dheema... 🎵🕺"
+            </p>
+            <button onclick="window.location.href='memories.html'">
+See Our Memories 📸
+</button>
+        </div>
+    </div>
+
+    <!-- Plays your exact local file perfectly -->
+    <audio id="bg-music" src="deema.mp3" loop></audio>
+
+    <script>
+        function celebrateNow() {
+            // Hide start screen
+            document.getElementById('start-screen').style.display = 'none';
+            
+            // Show surprise screen
+            document.getElementById('surprise-screen').style.display = 'block';
+            
+            // Play your local Dheema song
+            var audio = document.getElementById('bg-music');
+            audio.play().catch(function(error) {
+                alert("Please ensure your song file is renamed to 'deema.mp3' and placed in the same folder as this HTML file!");
+            });
+        }
+    </script>
+
+</body>
+<audio id="bg-music" loop>
+    <source src="deema.mp3" type="audio/mpeg">
+</audio>

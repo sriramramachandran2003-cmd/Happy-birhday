@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:#ffd9e3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px pink;
+}
+
+h1{
+    color:#ff2d75;
+}
+
+img{
+    width:350px;
+    height:450px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-top:20px;
+    transition:0.5s;
+}
+
+p{
+    color:#444;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Our Beautiful Memories 📸❤️</h1>
+
+    <img id="photo" src="image 1.jpeg">
+
+    <p>Every memory with you is my favorite. ❤️</p>
+</div>
+
+<script>
+
+const photos=[
+"image 1.jpeg",
+"image 2.jpeg",
+"image 3.jpeg"
+];
+
+let i=0;
+
+setInterval(function(){
+
+i++;
+
+if(i>=photos.length){
+window.location.href="letter.html";
+return;
+}
+
+document.getElementById("photo").src=photos[i];
+
+},3000);
+
+</script>
+<audio id="bg-music" autoplay loop>
+    <source src="deema.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
